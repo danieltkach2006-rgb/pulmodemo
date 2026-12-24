@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pulmo | For Future Lungs New York</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --bg:#e6f4fd; --bg2:#d3ebfa; --panel:#ffffff; --ink:#0f2c52; --mute:#4e6b8a;
+    --line:#cfe5f6; --accent:#1a87cf; --accent-deep:#1b3b8f; --accent-soft:#dcf0fc;
+    --warn:#8a4b00; --warn-soft:#fff3e2; --warn-line:#f2d9b6;
+    --radius:16px; --shadow:0 1px 2px rgba(16,60,110,.06),0 8px 24px rgba(16,60,110,.07);
+  }
+  html,body{margin:0;padding:0}
+  body{background:linear-gradient(180deg,var(--bg2) 0%,var(--bg) 320px,var(--bg) 100%);
+    background-attachment:fixed;color:var(--ink);
+    font:16px/1.6 "Public Sans",ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:"Fraunces",Georgia,"Times New Roman",serif;
+    font-optical-sizing:auto;letter-spacing:-.01em}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 96px}
+  header{padding:26px 0 16px;text-align:center}
+  header img{width:112px;height:auto;display:block;margin:0 auto 10px}
+  h1{font-size:2rem;margin:0;letter-spacing:-.02em;font-weight:700;color:var(--accent-deep)}
+  .sub{color:var(--mute);font-size:.85rem;margin:3px 0 0}
+  .sub2{color:var(--mute);font-size:.72rem;letter-spacing:.03em;margin:2px 0 0;opacity:.85}
+
+  .acct{display:flex;align-items:center;gap:9px;background:var(--panel);
+    border:1px solid var(--line);border-radius:11px;padding:9px 13px;margin:16px 0 0;
+    font-size:.8rem;color:var(--mute);box-shadow:var(--shadow)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--mute);flex:0 0 8px}
+  .dot.on{background:#17a673}
+
+  nav{display:flex;flex-wrap:wrap;gap:4px;background:var(--panel);border:1px solid var(--line);
+    border-radius:13px;padding:4px;margin:14px 0 20px;box-shadow:var(--shadow)}
+  nav button{flex:1 1 90px;appearance:none;background:none;border:0;border-radius:10px;
+    padding:10px 4px;font:inherit;font-size:.82rem;font-weight:560;color:var(--mute);cursor:pointer}
+  nav button[aria-selected="true"]{background:var(--accent-soft);color:var(--accent-deep)}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:21px;margin-bottom:16px;box-shadow:var(--shadow)}
+  h2{font-size:1.05rem;margin:0 0 4px;letter-spacing:-.012em;font-weight:640;color:var(--accent-deep)}
+  h3{font-size:.9rem;margin:20px 0 7px;font-weight:630}
+  p{margin:.5em 0}
+  .lede{color:var(--mute);font-size:.88rem;margin:0 0 16px}
+  label{display:block;font-size:.81rem;font-weight:600;margin:0 0 6px;color:var(--mute)}
+  select,input,button.btn{font:inherit}
+  select,input[type=text]{width:100%;padding:11px 12px;border:1px solid var(--line);
+    border-radius:10px;background:var(--bg);color:var(--ink)}
+  .btn{appearance:none;border:0;border-radius:10px;background:var(--accent);color:#fff;
+    padding:11px 18px;font-weight:620;font-size:.92rem;cursor:pointer}
+  .btn:disabled{opacity:.5;cursor:default}
+  .btn.ghost{background:var(--accent-soft);color:var(--accent-deep)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+  .row>*{flex:1;min-width:150px}
+
+  .aqi{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .dial{position:relative;width:118px;height:118px;flex:0 0 118px}
+  .dial svg{transform:rotate(-90deg)}
+  .dial .val{position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center}
+  .dial .num{font-size:2rem;font-weight:700;letter-spacing:-.03em;line-height:1}
+  .dial .cap{font-size:.62rem;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);margin-top:3px}
+  .aqi-meta{flex:1;min-width:200px}
+  .pill{display:inline-block;font-size:.76rem;font-weight:650;padding:3px 10px;
+    border-radius:999px;color:#15202e}
+  .advice{font-size:.9rem;margin:9px 0 0}
+  .muted{color:var(--mute);font-size:.79rem}
+  .scale{display:flex;height:9px;border-radius:999px;overflow:hidden;margin:18px 0 5px}
+  .scale i{flex:1}
+  .scale-lab{display:flex;justify-content:space-between;font-size:.66rem;color:var(--mute)}
+
+  .scaleBtns{display:flex;gap:6px}
+  .scaleBtns button{flex:1;padding:13px 2px;border:1px solid var(--line);background:var(--bg);
+    border-radius:10px;font:inherit;font-weight:620;cursor:pointer;color:var(--ink);font-size:.95rem}
+  .scaleBtns button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chips button{padding:8px 13px;border:1px solid var(--line);background:var(--bg);
+    border-radius:999px;font:inherit;font-size:.83rem;cursor:pointer;color:var(--ink)}
+  .chips button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);
+    color:var(--accent-deep);font-weight:620}
+
+  table{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:8px}
+  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+  th{font-size:.71rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:640}
+
+  .note{background:var(--warn-soft);border:1px solid var(--warn-line);border-radius:12px;
+    padding:13px 15px;font-size:.84rem;color:var(--warn);margin:15px 0}
+  .note strong{color:var(--warn)}
+  .explain{background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;margin:14px 0}
+  .explain h4{margin:0 0 5px;font-size:.88rem;font-weight:650;color:var(--accent-deep)}
+  .explain p{font-size:.86rem;margin:.35em 0}
+
+  ol.steps{padding-left:0;list-style:none;counter-reset:s;margin:0}
+  ol.steps li{counter-increment:s;position:relative;padding:0 0 16px 34px;font-size:.9rem}
+  ol.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:23px;height:23px;
+    border-radius:50%;background:var(--accent-soft);color:var(--accent-deep);
+    display:flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:700}
+  .copybox{background:var(--bg);border:1px dashed var(--line);border-radius:10px;
+    padding:13px 15px;font-size:.85rem;white-space:pre-wrap;margin:8px 0}
+  a{color:var(--accent)}
+  .srcs{font-size:.77rem;color:var(--mute);line-height:1.7;padding-left:19px}
+  .srcs li{margin-bottom:7px}
+  .rev{display:inline-block;font-size:.66rem;background:var(--bg);border:1px solid var(--line);
+    border-radius:999px;padding:1px 8px;color:var(--mute);margin-left:4px;white-space:nowrap}
+  .hidden{display:none !important}
+  .bar{height:8px;background:var(--accent);border-radius:999px;min-width:3px}
+  .entry{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid var(--line);
+    font-size:.85rem}
+  .swatch{width:11px;height:11px;border-radius:3px;flex:0 0 11px;border:1px solid rgba(0,0,0,.15)}
+  footer{text-align:center;color:var(--mute);font-size:.74rem;padding:26px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <img src="logo.png" alt="For Future Lungs New York">
+  <h1>Pulmo</h1>
+  <p class="sub">A lung health tool</p>
+  <p class="sub2">Powered by For Future Lungs New York</p>
+</header>
+
+<div class="acct" id="acct"><span class="dot" id="acctDot"></span><span id="acctTxt">Checking your account…</span></div>
+
+<nav role="tablist">
+  <button role="tab" id="t-log"    aria-selected="true"  aria-controls="p-log">Today</button>
+  <button role="tab" id="t-air"    aria-selected="false" aria-controls="p-air">My pattern</button>
+  <button role="tab" id="t-report" aria-selected="false" aria-controls="p-report">Report a store</button>
+  <button role="tab" id="t-facts"  aria-selected="false" aria-controls="p-facts">Learn</button>
+  <button role="tab" id="t-about"  aria-selected="false" aria-controls="p-about">About us</button>
+</nav>
+
+<!-- ============ TODAY ============ -->
+<section id="p-log" role="tabpanel" aria-labelledby="t-log">
+  <div class="card">
+    <h2>Log today</h2>
+    <p class="lede">Takes about ten seconds. Do it most days and after a few weeks you'll see whether dirty-air
+      days are actually your bad days. A weather app can't tell you that.</p>
+
+    <label>Breathing, coughing, chest tightness. How bad today?</label>
+    <div class="scaleBtns" id="sev" role="group" aria-label="Symptom severity 0 to 4">
+      <button data-v="0">0</button><button data-v="1">1</button><button data-v="2">2</button>
+      <button data-v="3">3</button><button data-v="4">4</button>
+    </div>
+    <p class="muted" style="margin-top:6px">0 = none, 4 = severe</p>
+
+    <h3>Anything else today?</h3>
+    <div class="chips" id="tags">
+      <button data-t="Used rescue inhaler">Used rescue inhaler</button>
+      <button data-t="Woke up at night">Woke up at night</button>
+      <button data-t="Exercised outdoors">Exercised outdoors</button>
+      <button data-t="Around smoke or vape">Around smoke or vape</button>
+      <button data-t="Had a cold">Had a cold</button>
+      <button data-t="__other" id="otherChip">Something else…</button>
+    </div>
+    <div id="otherWrap" class="hidden" style="margin-top:10px">
+      <label for="otherTxt">What else?</label>
+      <input type="text" id="otherTxt" maxlength="60" placeholder="e.g. strong cleaning fumes at work">
+      <p class="muted" style="margin-top:5px">Kept private with the rest of your entry.</p>
+    </div>
+
+    <h3>Today's air quality <span class="muted" style="font-weight:400">(optional)</span></h3>
+    <p class="muted" style="margin:0 0 11px">Adding the number is what makes the pattern work. Skip it and your
+      symptoms still save.</p>
+    <div class="row">
+      <div>
+        <label for="aqiIn">AQI</label>
+        <input type="text" id="aqiIn" inputmode="numeric" placeholder="e.g. 42">
+      </div>
+      <div>
+        <label for="loc">Where you are</label>
+        <select id="loc"></select>
+      </div>
+    </div>
+    <p style="margin:11px 0 0;font-size:.85rem">
+      <a href="https://www.airnow.gov" target="_blank" rel="noopener">Look it up on AirNow.gov ↗</a>
+      <span class="muted">Type your ZIP in the search box and read the big number on the dial.</span>
+    </p>
+    <div id="aqiBox" style="margin-top:14px"></div>
+
+    <div style="margin-top:20px"><button class="btn" id="save">Save today's entry</button>
+      <span class="muted" id="saveMsg" style="margin-left:10px"></span></div>
+  </div>
+
+  <div class="card">
+    <h2>What that number means</h2>
+    <div id="meaning"></div>
+    <div class="scale" aria-hidden="true">
+      <i style="background:#00e400"></i><i style="background:#ffff00"></i>
+      <i style="background:#ff7e00"></i><i style="background:#ff0000"></i>
+      <i style="background:#8f3f97"></i><i style="background:#7e0023"></i>
+    </div>
+    <div class="scale-lab"><span>0 Good</span><span>100</span><span>200</span><span>300</span><span>500 Hazardous</span></div>
+    <div class="note"><strong>Not medical advice.</strong> Pulmo is a public health information tool from
+      For Future Lungs New York. It does not diagnose or treat anything. Talk to a clinician about your own care,
+      and call 911 for trouble breathing that is severe or getting worse.</div>
+  </div>
+</section>
+
+<!-- ============ PATTERN ============ -->
+<section id="p-air" role="tabpanel" aria-labelledby="t-air" class="hidden">
+  <div class="card">
+    <h2>Your pattern</h2>
+    <p class="lede">From your own entries. Nobody else sees this.</p>
+    <div id="pattern"><p class="muted">Log a few days and your pattern will appear here.</p></div>
+  </div>
+
+  <div class="card">
+    <h2>Recent entries</h2>
+    <div id="recent"><p class="muted">Nothing logged yet.</p></div>
+  </div>
+</section>
+
+<!-- ============ REPORT ============ -->
+<section id="p-report" role="tabpanel" aria-labelledby="t-report" class="hidden">
+  <div class="card">
+    <h2>Report a store selling illegal flavored tobacco</h2>
+    <p class="lede">311 is the only route that gets an inspector out. Here is how to use it.</p>
+
+    <h3>What's illegal in NYC</h3>
+    <p style="font-size:.9rem;margin:0 0 6px">Selling flavored tobacco products is illegal. Businesses may only sell
+      tobacco products in these tastes or aromas:</p>
+    <p style="font-size:.9rem;margin:0"><strong>menthol, mint, tobacco, wintergreen.</strong>
+      Fruit, candy, dessert and "ice" are all out. Flavored e-cigarettes and e-liquid are
+      also barred from retail sale in New York State. Stores also need a license to sell tobacco or e-cigarette
+      products at all.</p>
+
+    <div class="note"><strong>Report what you saw, not who you think is guilty.</strong>
+      Describe the product and the sale. Whether a law was broken is the city's call, not ours. Naming a business publicly
+      can also land you and FFLNY in a defamation claim.</div>
+
+    <h3>For more information</h3>
+    <ul style="font-size:.88rem;margin:0 0 4px;padding-left:20px">
+      <li><a href="https://www.nyc.gov/assets/doh/downloads/pdf/smoke/prohibited-product-list.pdf" target="_blank" rel="noopener">NYC list of prohibited products ↗</a>
+        Brands and product names the city has ruled flavored. Open this one if you're standing in
+        a store and not sure.</li>
+      <li><a href="https://www.nyc.gov/site/doh/health/health-topics/flavored-tobacco-and-vaping-products.page" target="_blank" rel="noopener">NYC Health: Flavored Tobacco and Recreational Nicotine Products ↗</a>
+        The law in plain language.</li>
+      <li><a href="https://www.nyc.gov/site/doh/business/food-operators/smoking-legislation.page" target="_blank" rel="noopener">NYC Health: rules for tobacco and e-cigarette retailers ↗</a>
+        Licensing, signage, and the ban on window displays within 500 feet of a school.</li>
+      <li><a href="https://www.health.ny.gov/prevention/tobacco_control/current_policies.htm" target="_blank" rel="noopener">New York State tobacco control laws ↗</a>
+        Statewide rules, which apply on top of the city's.</li>
+    </ul>
+    <p class="muted" style="margin:0 0 2px">These are city and state pages, so they stay current as the rules change.</p>
+
+    <h3>File it</h3>
+    <ol class="steps">
+      <li>Take a photo of the product and the storefront if you can. City guidance says photos help inspectors find
+        the store and the issue.</li>
+      <li>Call <strong>311</strong> (or 212-639-9675) and say "tobacco sale complaint" or "e-cigarette sale complaint",
+        or file online at <a href="https://portal.311.nyc.gov" target="_blank" rel="noopener">portal.311.nyc.gov</a>.
+        For illegal tobacco ads near a school, email
+        <a href="mailto:consumers@dcwp.nyc.gov">consumers@dcwp.nyc.gov</a>.</li>
+      <li>Include your contact details if you want updates. Without them, DCWP treats the report as a tip only.</li>
+      <li>Log it below so FFLNY can show Council offices where this is concentrated.</li>
+    </ol>
+
+    <h3>Wording you can read out or paste</h3>
+    <div class="copybox" id="script">Pick a borough and product below and a complaint script will appear here.</div>
+    <button class="btn ghost" id="copyBtn">Copy wording</button>
+  </div>
+
+  <div class="card">
+    <h2>Log it for FFLNY</h2>
+    <p class="lede">Borough and product type only. No store name, no address. We publish neighborhood
+      counts, never named businesses.</p>
+    <div class="row">
+      <div>
+        <label for="boro">Borough</label>
+        <select id="boro">
+          <option>Manhattan</option><option>Brooklyn</option><option>Queens</option>
+          <option>Bronx</option><option>Staten Island</option>
+        </select>
+      </div>
+      <div>
+        <label for="kind">What was for sale</label>
+        <select id="kind">
+          <option>Flavored disposable vape</option>
+          <option>Flavored e-liquid</option>
+          <option>Flavored cigarettes or cigars</option>
+          <option>Flavored nicotine pouches</option>
+          <option>Tobacco ad in window near a school</option>
+          <option>No license posted</option>
+          <option>Something else</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:12px">
+      <label for="filed">Did you file with 311 or DCWP?</label>
+      <select id="filed"><option>Yes, I filed it</option><option>Not yet</option></select>
+    </div>
+    <div style="margin-top:16px"><button class="btn" id="sendRep">Add to the count</button>
+      <span class="muted" id="repMsg" style="margin-left:10px"></span></div>
+  </div>
+
+  <div class="card">
+    <h2>What FFLNY volunteers have logged</h2>
+    <div id="tally"><p class="muted">Loading…</p></div>
+  </div>
+</section>
+
+<!-- ============ LEARN ============ -->
+<section id="p-facts" role="tabpanel" aria-labelledby="t-facts" class="hidden">
+  <div class="card">
+    <h2>What these words mean</h2>
+
+    <div class="explain">
+      <h4>AQI, the Air Quality Index</h4>
+      <p>A single number, from 0 to 500, that tells you how clean or polluted the outdoor air is right now and what
+        that means for your health. The U.S. Environmental Protection Agency created it so that several different
+        pollutants (ground-level ozone, particle pollution, carbon monoxide, sulfur dioxide and nitrogen dioxide)
+        can all be reported on the same scale.</p>
+      <p><strong>The lower the number, the cleaner the air.</strong> An AQI of 100 is the level the EPA set to
+        protect public health. Below 100 is generally satisfactory. Above 100 the air is unhealthy, first for
+        sensitive groups, then, as the number climbs, for everyone. Each range has a color, which is why air
+        quality maps turn yellow, orange and red.</p>
+    </div>
+
+    <div class="explain">
+      <h4>EPA, the Environmental Protection Agency</h4>
+      <p>The federal agency responsible for protecting human health and the environment. Among other things, the
+        EPA sets the national limits on air pollutants, created the AQI, and runs <strong>AirNow</strong>, the
+        official service that reports real-time air quality across the United States. AirNow is a partnership
+        between the EPA, NOAA, the National Park Service, NASA, the CDC and state, local and tribal air quality
+        agencies.</p>
+      <p>When Pulmo sends you to AirNow.gov, you're reading the government's own measurement, not an estimate
+        of ours.</p>
+    </div>
+
+    <h3>Who should take extra care</h3>
+    <p style="font-size:.9rem;margin:0">EPA's "sensitive groups" for air pollution are people with lung disease
+      (including asthma) or heart disease, children and teenagers, older adults, people who are pregnant, and
+      people who work outdoors.</p>
+
+    <h3>When particle pollution or ozone is high</h3>
+    <ul style="font-size:.9rem;margin:0;padding-left:20px">
+      <li>Limit time outdoors and take it easier when you are out.</li>
+      <li>Keep quick-relief medicine with you if you have asthma.</li>
+      <li>Follow your asthma action plan, and call your clinician if symptoms worry you.</li>
+      <li>Exercise away from busy roads and highways, where particle pollution is usually worse.</li>
+      <li>Ozone is usually worst on hot afternoons; particle pollution can be high any time of year.</li>
+    </ul>
+
+    <h3>Finding your AQI</h3>
+    <ol class="steps" style="margin-top:4px">
+      <li>Open <a href="https://www.airnow.gov" target="_blank" rel="noopener">AirNow.gov</a>.</li>
+      <li>Type your <strong>ZIP code</strong> into the search box, or tap the location icon. It shows the nearest
+        place that has air quality data.</li>
+      <li>Read the <strong>big number on the dial</strong>. That is your AQI.</li>
+    </ol>
+    <p class="muted" style="margin:0">Your phone's weather app and a search for "air quality near me" also show a
+      number, and they usually match closely. AirNow is the official EPA source, so use it when the number matters.
+      If there is wildfire smoke around, use AirNow's
+      <a href="https://fire.airnow.gov" target="_blank" rel="noopener">Fire and Smoke Map</a> instead. It adds
+      thousands of extra sensors.</p>
+  </div>
+
+  <div class="card">
+    <h2>Our sources</h2>
+    <p class="lede">Every number in this app came from one of these. We don't estimate.
+      with the date we last checked it against the source.</p>
+
+    <h3>Air quality</h3>
+    <ul class="srcs">
+      <li>The AQI number itself comes from <a href="https://www.airnow.gov" target="_blank" rel="noopener">AirNow.gov</a>,
+        the EPA's official air quality service, which you read directly. Pulmo does not estimate or model air quality
+        of its own. <span class="rev">Checked 22 Dec 2026</span></li>
+      <li>AQI categories, ranges and colors (0–50 Good, 51–100 Moderate, 101–150 Unhealthy for Sensitive Groups,
+        151–200 Unhealthy, 201–300 Very Unhealthy, 301–500 Hazardous), and the advice shown for each level:
+        U.S. EPA AirNow, "Air Quality Index (AQI) Basics."
+        <a href="https://www.airnow.gov/aqi/aqi-basics/" target="_blank" rel="noopener">airnow.gov/aqi/aqi-basics</a>
+        <span class="rev">Checked 22 Dec 2026</span></li>
+      <li>The AQI covers ground-level ozone, particle pollution, carbon monoxide, sulfur dioxide and nitrogen
+        dioxide; an AQI of 100 is the level EPA set to protect public health: EPA AirNow.
+        <span class="rev">Checked 22 Dec 2026</span></li>
+      <li>AirNow is a partnership of the EPA, NOAA, the National Park Service, NASA, the CDC and state, local and
+        tribal air quality agencies. <span class="rev">Checked 22 Dec 2026</span></li>
+      <li>How to look up your area on AirNow (the search box takes a ZIP code, city or state; ZIP and city take you
+        to the nearest place with air quality data): AirNow, "How to Use This Site."
+        <a href="https://www.airnow.gov/how-to-use-this-site/" target="_blank" rel="noopener">airnow.gov/how-to-use-this-site</a>
+        <span class="rev">Checked 22 Dec 2026</span></li>
+      <li>AirNow reports current air quality from hourly monitor readings using a method called NowCast, and EPA
+        recommends the Fire and Smoke Map during smoke events because it adds thousands of additional sensors:
+        AirNow. <span class="rev">Checked 22 Dec 2026</span></li>
+    </ul>
+
+    <h3>Air pollution and asthma</h3>
+    <ul class="srcs">
+      <li>Ozone and particle pollution can worsen asthma symptoms and trigger attacks; adults and children with
+        asthma are more likely to have symptoms when these are in the air: CDC Environmental Public Health Tracking.
+        <a href="https://www.cdc.gov/air-quality/site.html" target="_blank" rel="noopener">cdc.gov/air-quality</a>
+        <span class="rev">Checked 22 Dec 2026</span></li>
+      <li>Ozone is often worst on hot afternoons and early evenings; particle pollution can be high any time of year;
+        exercise away from roads, where particle pollution is usually worse: CDC and EPA patient guidance.
+        <span class="rev">Checked 22 Dec 2026</span></li>
+      <li>On poor air quality days, people with asthma should limit outdoor activity, keep quick-relief medicine
+        available and follow their asthma action plan: state health department guidance drawing on CDC and the
+        American Lung Association. <span class="rev">Checked 22 Dec 2026</span></li>
+      <li>Sensitive groups include people with lung or heart disease, children, older adults, people who are
+        pregnant and people who work outdoors: EPA AQI guidance. <span class="rev">Checked 22 Dec 2026</span></li>
+    </ul>
+
+    <h3>New York City tobacco law</h3>
+    <ul class="srcs">
+      <li>Selling flavored tobacco products is illegal; only menthol, mint, tobacco and wintergreen are permitted:
+        NYC 311.
+        <a href="https://portal.311.nyc.gov/article/?kanumber=KA-01922" target="_blank" rel="noopener">portal.311.nyc.gov</a>
+        <span class="rev">Checked 22 Dec 2026</span></li>
+      <li>Stores need a license to sell tobacco or e-cigarette products; submit complaints by calling 311 or at
+        nyc.gov/311, and photos help inspectors find the store and the issue: NYC Health Department,
+        "What New Yorkers Need To Know about Tobacco, E-Cigarette and Cannabis Stores in NYC."
+        <span class="rev">Checked 22 Dec 2026</span></li>
+      <li>Without your contact information, DCWP treats a complaint as a tip; with it, they mail or email you a
+        complaint form to complete and return: NYC 311. <span class="rev">Checked 22 Dec 2026</span></li>
+      <li>Illegal tobacco advertising within 500 feet of a school can be reported to consumers@dcwp.nyc.gov:
+        NYC 311.
+        <a href="https://portal.311.nyc.gov/article/?kanumber=KA-03518" target="_blank" rel="noopener">portal.311.nyc.gov</a>
+        <span class="rev">Checked 22 Dec 2026</span></li>
+      <li>Flavored vapes are barred from retail sale in New York State, and the FDA has not authorized marketing of
+        flavored vape products: NYC Mayor's Office and NYC Law Department.
+        <span class="rev">Checked 22 Dec 2026</span></li>
+    </ul>
+
+    <div class="explain">
+      <h4>Keeping this current</h4>
+      <p>Laws and guidance change. Price floors, which products are restricted and which agency takes a complaint
+        have all shifted in recent years, so every item above carries the date it was last checked against its
+        source. If a date here is more than a few months old, confirm the rule on the linked page before relying
+        on it.</p>
+    </div>
+
+    <div class="note"><strong>Privacy.</strong> Your symptom entries are stored privately to your own account and are
+      not visible to FFLNY or to other users. Store reports are saved with borough and product type only. No names,
+      no addresses, no photos.</div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="p-about" role="tabpanel" aria-labelledby="t-about" class="hidden">
+  <div class="card">
+    <h2>Who we are</h2>
+    <p>For Future Lungs New York was started by two co-founders who were still in high school at the time.
+      We are still students. We run this alongside classes.</p>
+    <p>FFLNY works on tobacco control and lung health in New York. In practice that means talking to students
+      about what tobacco and vaping actually do to them, training people to use naloxone, and pushing for laws
+      that keep flavored products away from kids. We have chapters at New York University and CUNY Macaulay
+      Honors College, and we work with the American Lung Association and the Nassau County Department of Health.</p>
+  </div>
+
+  <div class="card">
+    <h2>Why we built Pulmo</h2>
+    <p>Lung health is not one problem, so we did not want an app that does one thing.</p>
+    <p><strong>Flavored tobacco is still sold to kids in this city.</strong> It has been illegal here for years.
+      Most people who walk past it have no idea what counts as illegal, or that 311 is where a complaint actually
+      goes. Pulmo tells you both, hands you the wording, and keeps a borough-level count we can bring to Council
+      offices. One report on its own does not do much. A hundred of them in the same neighborhood does.</p>
+    <p><strong>People with asthma check the air quality number and still do not know what it means for them.</strong>
+      A weather app gives you a number. It cannot tell you that your chest gets tight once it passes 90. Pulmo keeps
+      your symptoms next to the air you were actually breathing that day, so after a few weeks you have something
+      real to show a doctor instead of trying to remember.</p>
+    <p>Both of those are lung health. One of them might keep a teenager off nicotine. The other might get someone
+      the right inhaler sooner. That is why they live in the same app.</p>
+  </div>
+
+  <div class="card">
+    <h2>Get in touch</h2>
+    <p>If you want to volunteer, or you run a school or community group and want us to come speak, email us at
+      <a href="mailto:forfuturelungsny@gmail.com">forfuturelungsny@gmail.com</a>.</p>
+    <p class="muted">For Future Lungs New York is an incorporated New York nonprofit.</p>
+  </div>
+</section>
+
+<footer>For Future Lungs New York · Information only, not medical advice</footer>
+</div>
+
+<script>
+"use strict";
+
+var CATS = [
+  {max:50,  name:"Good",                           color:"#00e400",
+   advice:"A good day to be active outside."},
+  {max:100, name:"Moderate",                       color:"#ffff00",
+   advice:"Air quality is acceptable. People who are unusually sensitive to air pollution should consider taking it easier outdoors."},
+  {max:150, name:"Unhealthy for Sensitive Groups", color:"#ff7e00",
+   advice:"Sensitive groups may feel effects. If you have asthma, keep quick-relief medicine with you and cut back on heavy outdoor exertion."},
+  {max:200, name:"Unhealthy",                      color:"#ff0000",
+   advice:"Everyone may begin to feel effects. Sensitive groups should limit time outdoors."},
+  {max:300, name:"Very Unhealthy",                 color:"#8f3f97",
+   advice:"Health alert. Everyone may experience more serious effects. Avoid heavy exertion outdoors."},
+  {max:500, name:"Hazardous",                      color:"#7e0023",
+   advice:"Health warning of emergency conditions. Stay indoors and keep activity levels low."}
+];
+function cat(a){ for(var i=0;i<CATS.length;i++){ if(a<=CATS[i].max) return CATS[i]; } return CATS[5]; }
+
+var AREAS = [
+  ["Manhattan", ["All of Manhattan","Lower Manhattan","Lower East Side","Chelsea","Midtown",
+    "Upper East Side","Upper West Side","Harlem","East Harlem","Washington Heights","Inwood"]],
+  ["Brooklyn", ["All of Brooklyn","Downtown Brooklyn","Williamsburg","Greenpoint","Bushwick",
+    "Bedford-Stuyvesant","Park Slope","Sunset Park","Bay Ridge","Flatbush","East New York",
+    "Canarsie","Coney Island","Brighton Beach","Sheepshead Bay"]],
+  ["Queens", ["All of Queens","Astoria","Long Island City","Sunnyside","Jackson Heights","Elmhurst",
+    "Corona","Flushing","Bayside","Forest Hills","Jamaica","Richmond Hill","Ridgewood",
+    "Far Rockaway","Whitestone","College Point"]],
+  ["Bronx", ["All of the Bronx","South Bronx","Mott Haven","Hunts Point","Fordham","Belmont",
+    "Morrisania","Riverdale","Throgs Neck","Co-op City","Pelham Bay"]],
+  ["Staten Island", ["All of Staten Island","St. George","Stapleton","New Dorp","Great Kills","Tottenville"]],
+  ["Outside New York City", ["Somewhere else"]]
+];
+
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+/* tabs */
+var TABS = ["log","air","report","facts","about"];
+TABS.forEach(function(k){
+  $("t-"+k).addEventListener("click", function(){
+    TABS.forEach(function(j){
+      $("t-"+j).setAttribute("aria-selected", j===k ? "true":"false");
+      $("p-"+j).classList.toggle("hidden", j!==k);
+    });
+  });
+});
+
+/* location select */
+var currentAQI = null, currentPlace = "";
+AREAS.forEach(function(group){
+  var og = document.createElement("optgroup"); og.label = group[0];
+  group[1].forEach(function(n){
+    var o = document.createElement("option");
+    o.value = group[0]+" / "+n; o.textContent = n;
+    if(n==="Bayside") o.selected = true;
+    og.appendChild(o);
+  });
+  $("loc").appendChild(og);
+});
+currentPlace = $("loc").value;
+
+function dial(aqi, c){
+  var pct = Math.min(aqi,300)/300, R=52, C=2*Math.PI*R;
+  return '<div class="dial">'+
+    '<svg viewBox="0 0 118 118" width="118" height="118">'+
+      '<circle cx="59" cy="59" r="'+R+'" fill="none" stroke="var(--line)" stroke-width="11"/>'+
+      '<circle cx="59" cy="59" r="'+R+'" fill="none" stroke="'+c.color+'" stroke-width="11"'+
+      ' stroke-linecap="round" stroke-dasharray="'+(pct*C).toFixed(1)+' '+C.toFixed(1)+'"/>'+
+    '</svg>'+
+    '<div class="val"><div class="num">'+aqi+'</div><div class="cap">US AQI</div></div></div>';
+}
+function renderAQI(aqi){
+  currentAQI = aqi;
+  var c = cat(aqi);
+  $("aqiBox").innerHTML = '<p class="muted">Will be saved with today\u2019s entry: '+
+    '<strong style="color:var(--ink)">'+aqi+'</strong>  '+esc(c.name)+'</p>';
+  $("meaning").innerHTML = '<div class="aqi">'+ dial(aqi,c) +
+    '<div class="aqi-meta"><span class="pill" style="background:'+c.color+'">'+esc(c.name)+'</span>'+
+    '<p class="advice">'+esc(c.advice)+'</p>'+
+    '<p class="muted" style="margin-top:7px">'+esc(currentPlace)+'</p></div></div>';
+}
+function blank(){
+  currentAQI = null;
+  $("aqiBox").innerHTML = "";
+  $("meaning").innerHTML = '<p class="muted">Enter an AQI above and the EPA\u2019s guidance for that level appears here.</p>';
+}
+$("aqiIn").addEventListener("input", function(){
+  var n = parseInt(String(this.value).replace(/[^0-9]/g,""),10);
+  if(isNaN(n) || n<0){ blank(); return; }
+  if(n>500) n=500;
+  renderAQI(n);
+});
+$("loc").addEventListener("change", function(){
+  currentPlace = this.value;
+  if(currentAQI!==null) renderAQI(currentAQI);
+});
+blank();
+
+/* symptom log */
+var sevVal = null, tagSet = {};
+Array.prototype.forEach.call($("sev").children, function(b){
+  b.addEventListener("click", function(){
+    sevVal = Number(b.dataset.v);
+    Array.prototype.forEach.call($("sev").children, function(x){
+      x.setAttribute("aria-pressed", x===b ? "true":"false"); });
+  });
+});
+Array.prototype.forEach.call($("tags").children, function(b){
+  b.addEventListener("click", function(){
+    var on = b.getAttribute("aria-pressed")==="true";
+    b.setAttribute("aria-pressed", on?"false":"true");
+    if(b.dataset.t === "__other"){
+      $("otherWrap").classList.toggle("hidden", on);
+      if(on){ $("otherTxt").value = ""; } else { $("otherTxt").focus(); }
+      return;
+    }
+    if(on) delete tagSet[b.dataset.t]; else tagSet[b.dataset.t]=1;
+  });
+});
+
+function collectTags(){
+  var out = Object.keys(tagSet);
+  if($("otherChip").getAttribute("aria-pressed")==="true"){
+    var t = $("otherTxt").value.trim().replace(/\s+/g," ").slice(0,60);
+    if(t) out.push(t);
+  }
+  return out;
+}
+
+var db=null, uid=null, logs=[];
+
+function renderRecent(){
+  var box = $("recent");
+  if(!logs.length){ box.innerHTML='<p class="muted">Nothing logged yet.</p>'; return; }
+  var sorted = logs.slice().sort(function(a,b){ return a.date<b.date?1:-1; }).slice(0,14);
+  box.innerHTML = sorted.map(function(l){
+    var sw = typeof l.aqi==="number"
+      ? '<span class="swatch" style="background:'+cat(l.aqi).color+'"></span>'
+      : '<span class="swatch" style="background:transparent;border-style:dashed"></span>';
+    var aq = typeof l.aqi==="number" ? ("AQI "+l.aqi) : "no AQI";
+    return '<div class="entry">'+sw+
+      '<span style="flex:0 0 92px">'+esc(l.date)+'</span>'+
+      '<span style="flex:0 0 78px">'+aq+'</span>'+
+      '<span style="flex:1">symptoms '+l.sev+'/4</span></div>';
+  }).join("");
+}
+
+function renderPattern(){
+  var box = $("pattern");
+  if(logs.length===0){
+    box.innerHTML='<p class="muted">Log a few days and your pattern will appear here.</p>';
+    renderRecent(); return;
+  }
+  var withAqi = logs.filter(function(l){ return typeof l.aqi==="number"; });
+  var html = "";
+  if(withAqi.length >= 6){
+    var sorted = withAqi.slice().sort(function(a,b){ return a.aqi-b.aqi; });
+    var mid = Math.floor(sorted.length/2);
+    var lo = sorted.slice(0,mid), hi = sorted.slice(sorted.length-mid);
+    var avg = function(arr){ return arr.reduce(function(s,x){return s+x.sev;},0)/arr.length; };
+    var aAvg = function(arr){ return arr.reduce(function(s,x){return s+x.aqi;},0)/arr.length; };
+    var loS = avg(lo), hiS = avg(hi);
+    html += '<h3 style="margin-top:0">Cleaner days vs. dirtier days</h3>'+
+      '<table><tr><th>Days</th><th>Average AQI</th><th>Average symptoms</th></tr>'+
+      '<tr><td>Your '+lo.length+' cleanest</td><td>'+Math.round(aAvg(lo))+'</td><td>'+loS.toFixed(1)+' / 4</td></tr>'+
+      '<tr><td>Your '+hi.length+' dirtiest</td><td>'+Math.round(aAvg(hi))+'</td><td>'+hiS.toFixed(1)+' / 4</td></tr></table>';
+    var diff = hiS - loS;
+    var msg = diff >= 0.5
+      ? "Your symptoms have been worse on days with dirtier air. That is worth showing your clinician."
+      : (diff <= -0.5
+        ? "Your symptoms have been worse on cleaner-air days, so something other than outdoor air may be driving them."
+        : "No clear difference so far between cleaner and dirtier days.");
+    html += '<p style="font-size:.88rem">'+esc(msg)+'</p>'+
+      '<p class="muted">Based on '+withAqi.length+' entries. This is a description of your own log, '+
+      'not a diagnosis or a statistical test.</p>';
+  } else {
+    html += '<p class="muted">'+withAqi.length+' of 6 entries logged with an air reading. '+
+            'Keep going and a comparison will appear here.</p>';
+  }
+  var tagCount = {};
+  logs.forEach(function(l){ (l.tags||[]).forEach(function(t){ tagCount[t]=(tagCount[t]||0)+1; }); });
+  var keys = Object.keys(tagCount).sort(function(a,b){ return tagCount[b]-tagCount[a]; });
+  if(keys.length){
+    html += '<h3>What you have noted most</h3>';
+    var top = tagCount[keys[0]];
+    keys.forEach(function(k){
+      html += '<div style="display:flex;align-items:center;gap:10px;margin:7px 0">'+
+        '<span style="flex:0 0 150px;font-size:.84rem">'+esc(k)+'</span>'+
+        '<span class="bar" style="width:'+Math.round(tagCount[k]/top*100)+'%"></span>'+
+        '<span class="muted">'+tagCount[k]+'</span></div>';
+    });
+  }
+  box.innerHTML = html;
+  renderRecent();
+}
+
+$("save").addEventListener("click", function(){
+  if(sevVal===null){ $("saveMsg").textContent="Pick a number from 0 to 4 first."; return; }
+  var entry = { date:new Date().toISOString().slice(0,10), sev:sevVal,
+                tags:collectTags(), aqi:currentAQI, place:currentPlace, ts:Date.now() };
+  logs = logs.filter(function(l){ return l.date!==entry.date; });
+  logs.push(entry);
+  renderPattern();
+  if(db && uid){
+    db.doc("data/users/"+uid+"/logs/"+entry.date).set(entry).then(function(){
+      $("saveMsg").textContent="Saved to your account.";
+    }).catch(function(){ $("saveMsg").textContent="Saved on this device only."; });
+  } else {
+    $("saveMsg").textContent="Saved for this visit only. Sign in to keep your history.";
+  }
+});
+
+/* report */
+function buildScript(){
+  var k = $("kind").value, b = $("boro").value;
+  var what = {
+    "Flavored disposable vape":"disposable vapes in fruit and candy flavors",
+    "Flavored e-liquid":"flavored e-liquid",
+    "Flavored cigarettes or cigars":"flavored cigarettes or cigars",
+    "Flavored nicotine pouches":"flavored nicotine pouches",
+    "Tobacco ad in window near a school":"tobacco advertising displayed in the storefront window near a school",
+    "No license posted":"tobacco and e-cigarette products with no license posted",
+    "Something else":"a tobacco or e-cigarette product being sold in a way I believe breaks the rules"
+  }[k];
+  $("script").textContent =
+    "I would like to file a tobacco sale complaint. At a store in "+b+", I saw "+what+
+    " offered for sale. I am reporting what I observed so an inspector can look into it. "+
+    "I have the store's address and photos, and I can provide my contact information for follow-up.";
+}
+$("kind").addEventListener("change", buildScript);
+$("boro").addEventListener("change", buildScript);
+buildScript();
+
+$("copyBtn").addEventListener("click", function(){
+  var t = $("script").textContent, b = this;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){
+      b.textContent="Copied"; setTimeout(function(){ b.textContent="Copy wording"; },1600);
+    }).catch(function(){});
+  }
+});
+
+function renderTally(rows){
+  var box = $("tally");
+  if(!rows || !rows.length){
+    box.innerHTML='<p class="muted">No reports logged yet. Yours would be the first.</p>'; return;
+  }
+  var byB={}, byK={};
+  rows.forEach(function(r){ byB[r.boro]=(byB[r.boro]||0)+1; byK[r.kind]=(byK[r.kind]||0)+1; });
+  function block(title,obj){
+    var keys=Object.keys(obj).sort(function(a,b){return obj[b]-obj[a];});
+    var top=obj[keys[0]], h='<h3>'+title+'</h3>';
+    keys.forEach(function(k){
+      h+='<div style="display:flex;align-items:center;gap:10px;margin:7px 0">'+
+         '<span style="flex:0 0 160px;font-size:.84rem">'+esc(k)+'</span>'+
+         '<span class="bar" style="width:'+Math.round(obj[k]/top*100)+'%"></span>'+
+         '<span class="muted">'+obj[k]+'</span></div>';
+    });
+    return h;
+  }
+  box.innerHTML = '<p style="font-size:.9rem;margin:0 0 4px"><strong>'+rows.length+
+    '</strong> report'+(rows.length===1?"":"s")+' logged.</p>'+
+    block("By borough",byB)+block("By product",byK)+
+    '<p class="muted" style="margin-top:14px">Counts only. No business names, addresses or photos are stored.</p>';
+}
+
+$("sendRep").addEventListener("click", function(){
+  var rec = { boro:$("boro").value, kind:$("kind").value,
+              filed:$("filed").value==="Yes, I filed it", ts:Date.now() };
+  if(!db){ $("repMsg").textContent="Sign in to add to the shared count."; return; }
+  var id = "r"+rec.ts+"-"+Math.random().toString(36).slice(2,8);
+  var btn=this; btn.disabled=true;
+  db.doc("reports/"+id).set(rec).then(function(){
+    $("repMsg").textContent="Added. Thank you."; btn.disabled=false;
+  }).catch(function(){
+    $("repMsg").textContent="Could not save that just now."; btn.disabled=false;
+  });
+});
+
+/* account + storage */
+function acct(on, text){
+  $("acctDot").classList.toggle("on", !!on);
+  $("acctTxt").textContent = text;
+}
+var tmo = setTimeout(function(){
+  if(!db){ acct(false,"Not signed in. Entries stay on this page only."); renderTally([]); }
+}, 10000);
+
+(async function(){
+  try{
+    var u = await claude.use("user");
+    db = await claude.use("db");
+    if(u && u.id){ uid = await u.id(); }
+    clearTimeout(tmo);
+    if(!db){
+      acct(false,"Not signed in. Entries won't be kept after you close this page.");
+      renderTally([]); return;
+    }
+    acct(true, uid ? "Signed in. Your log is saved privately to your account."
+                   : "Signed in. Shared counts are available.");
+    if(uid){
+      db.collection("data/users/"+uid+"/logs").onSnapshot(function(snap){
+        logs = snap.docs.map(function(d){ return d.data(); });
+        renderPattern();
+      }, function(){});
+    }
+    db.collection("reports").onSnapshot(function(snap){
+      renderTally(snap.docs.map(function(d){ return d.data(); }));
+    }, function(){ renderTally([]); });
+  }catch(e){
+    clearTimeout(tmo);
+    acct(false,"Not signed in. Entries stay on this page only.");
+    renderTally([]);
+  }
+})();
+</script>
+</body>
+</html>
